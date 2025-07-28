@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Sales & Profit Analysis using Tableau - Case Study</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        .page {
+            min-height: 297mm;
+            width: 210mm;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            page-break-after: always;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .page:last-child {
+            page-break-after: avoid;
+            margin-bottom: 0;
+        }
+        
+        .header {
+            border-bottom: 3px solid #2c5aa0;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .main-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c5aa0;
+            margin: 25px 0 15px 0;
+            border-left: 4px solid #2c5aa0;
+            padding-left: 15px;
+        }
+        
+        .subsection-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #444;
+            margin: 20px 0 10px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            color: #555;
+        }
+        
+        ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            border: 1px solid #d0e1ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #2c5aa0;
+        }
+        
+        .stat-label {
+            font-weight: 600;
+            color: #2c5aa0;
+            font-size: 14px;
+        }
+        
+        .stat-value {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .insights-list {
+            background: #f8fffe;
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .insights-list ul {
+            margin: 0;
+        }
+        
+        .insights-list li {
+            color: #047857;
+            font-weight: 500;
+        }
+        
+        .footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+        }
+        
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #888;
+            font-size: 12px;
+        }
+        
+        .link-box {
+            background: #2c5aa0;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .link-box a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .link-box a:hover {
+            text-decoration: underline;
+        }
+        
+        .diamond {
+            color: #2c5aa0;
+            font-size: 18px;
+            margin-right: 10px;
+        }
+        
+        @media print {
+            body {
+                font-size: 12px;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                padding: 20mm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Overview & Objective -->
+    <div class="page">
+        <div class="header">
+            <h1 class="main-title">Retail Sales & Profit Analysis using Tableau</h1>
+            <p class="subtitle">Business Intelligence Case Study</p>
+        </div>
+        
+        <div class="section-title"><span class="diamond">🔹</span>Overview & Objective</div>
+        
+        <div class="subsection-title">Overview:</div>
+        <p>This case study presents a business intelligence solution built using Tableau to analyze and visualize retail sales data. The goal was to explore category-wise sales performance, regional trends, sub-category profitability, and customer segmentation. The dashboard provides decision-makers with a clear understanding of what is driving profit and where improvements are needed.</p>
+        
+        <div class="subsection-title">Objective:</div>
+        <p>To create an interactive Tableau dashboard using a retail dataset (Superstore) that allows stakeholders to analyze sales and profit metrics across various dimensions such as product categories, regions, customer segments, and sub-categories.</p>
+        
+        <div class="highlight-box">
+            <div class="subsection-title">Dataset Summary:</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Source</div>
+                    <div class="stat-value">Superstore Sample Dataset</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Size</div>
+                    <div class="stat-value">10,000+ records</div>
+                </div>
+            </div>
+            <div class="subsection-title" style="margin-top: 15px;">Key Fields:</div>
+            <ul>
+                <li>Order Date</li>
+                <li>Sales</li>
+                <li>Profit</li>
+                <li>Category</li>
+                <li>Sub-Category</li>
+                <li>Region</li>
+                <li>Segment</li>
+                <li>City</li>
+                <li>Quantity</li>
+            </ul>
+        </div>
+        
+        <div class="page-number">Page 1 of 4</div>
+    </div>
+
+    <!-- Page 2: Technical Approach -->
+    <div class="page">
+        <div class="header">
+            <h1 class="main-title">Technical Approach</h1>
+        </div>
+        
+        <div class="section-title"><span class="diamond">🔹</span>Tools and Technologies</div>
+        
+        <div class="highlight-box">
+            <ul>
+                <li><strong>Tableau</strong> - for data visualization and dashboard development</li>
+                <li><strong>Microsoft Excel/CSV</strong> - for raw data handling and cleaning</li>
+            </ul>
+        </div>
+        
+        <div class="section-title">Development Approach</div>
+        
+        <p>The project followed a systematic approach to transform raw retail data into actionable business insights:</p>
+        
+        <ul>
+            <li><strong>Data Import & Cleaning:</strong> Imported and cleaned the retail dataset to ensure data quality and consistency</li>
+            <li><strong>Visualization Design:</strong> Designed multiple interactive charts including pie charts, bar charts, scatter plots, heatmaps, and geographic maps</li>
+            <li><strong>Interactive Features:</strong> Added comprehensive filters for Region, Category, Segment, and Sub-Category to enable detailed drill-down analysis</li>
+            <li><strong>Story Development:</strong> Built a multi-page story in Tableau for guided navigation and progressive disclosure of insights</li>
+            <li><strong>Publication:</strong> Published the dashboard to Tableau Public for easy sharing and accessibility</li>
+        </ul>
+        
+        <div class="section-title">Dashboard Features</div>
+        
+        <div class="insights-list">
+            <ul>
+                <li>Dynamic filtering by category, region, and segment</li>
+                <li>Drill-downs to sub-category and city levels</li>
+                <li>Profit vs Sales scatter plot to identify high-sales but low-profit items</li>
+                <li>Regional heatmap of sub-category performance</li>
+                <li>Sales distribution map by city</li>
+            </ul>
+        </div>
+        
+        <div class="page-number">Page 2 of 4</div>
+    </div>
+
+    <!-- Page 3: Key Insights & Business Value -->
+    <div class="page">
+        <div class="header">
+            <h1 class="main-title">Key Insights & Business Value</h1>
+        </div>
+        
+        <div class="section-title"><span class="diamond">🔹</span>Key Insights</div>
+        
+        <div class="insights-list">
+            <div class="subsection-title">Performance Highlights:</div>
+            <ul>
+                <li><strong>Technology category leads</strong> with 36.4% of total sales</li>
+                <li><strong>West region dominates</strong> in consumer segment sales</li>
+                <li><strong>Phones and Copiers</strong> are highly profitable sub-categories</li>
+                <li><strong>Tables and Bookcases</strong> consistently generate losses across multiple regions</li>
+                <li><strong>New York and Los Angeles</strong> are top sales performers</li>
+            </ul>
+        </div>
+        
+        <div class="section-title">Business Value</div>
+        
+        <p>The dashboard provides actionable insights to guide inventory decisions, pricing strategy, and marketing focus. It helps identify profit leakage, high-performing segments, and underutilized regions. Managers can make faster, data-driven decisions with the visual summaries provided.</p>
+        
+        <div class="highlight-box">
+            <div class="subsection-title">Strategic Applications:</div>
+            <ul>
+                <li><strong>Inventory Management:</strong> Focus stock allocation on high-performing categories and regions</li>
+                <li><strong>Pricing Strategy:</strong> Identify underperforming products requiring price adjustments</li>
+                <li><strong>Marketing Focus:</strong> Target resources on profitable segments and geographic areas</li>
+                <li><strong>Risk Management:</strong> Monitor consistently loss-making products for discontinuation</li>
+                <li><strong>Performance Tracking:</strong> Regular monitoring of KPIs across all business dimensions</li>
+            </ul>
+        </div>
+        
+        <div class="page-number">Page 3 of 4</div>
+    </div>
+
+    <!-- Page 4: Learning & Conclusion -->
+    <div class="page">
+        <div class="header">
+            <h1 class="main-title">Learning & Conclusion</h1>
+        </div>
+        
+        <div class="section-title"><span class="diamond">🔹</span>Personal Learning Outcomes</div>
+        
+        <div class="highlight-box">
+            <ul>
+                <li><strong>Technical Proficiency:</strong> Gained practical experience in Tableau dashboard creation and advanced visualization techniques</li>
+                <li><strong>Data Storytelling:</strong> Learned to translate raw data into visual insights that communicate business value effectively</li>
+                <li><strong>Business Intelligence:</strong> Strengthened understanding of BI concepts like segmentation, performance tracking, and KPI development</li>
+                <li><strong>Communication Skills:</strong> Practiced storytelling with data for effective communication to diverse stakeholders</li>
+            </ul>
+        </div>
+        
+        <div class="section-title">Project Impact</div>
+        
+        <p>This project demonstrates the power of modern business intelligence tools in transforming complex datasets into clear, actionable insights. The interactive dashboard enables stakeholders at all levels to explore data independently, fostering a data-driven culture within the organization.</p>
+        
+        <div class="section-title">Conclusion</div>
+        
+        <p>This project demonstrates how business intelligence tools like Tableau can transform raw retail data into valuable strategic insights. It showcases not only technical skills but also analytical thinking and a problem-solving mindset, making it a strong addition to my learning portfolio.</p>
+        
+        <p>The combination of technical execution, business acumen, and clear communication of insights reflects the multidisciplinary approach required for successful data analytics projects in today's business environment.</p>
+        
+        <div class="link-box">
+            <strong>Live Dashboard Access:</strong><br>
+            <a href="https://public.tableau.com/shared/3BHPZ4CRX?:display_count=n&:origin=viz_share_link" target="_blank">
+                https://public.tableau.com/shared/3BHPZ4CRX?:display_count=n&:origin=viz_share_link
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>This case study demonstrates practical application of business intelligence tools and data visualization best practices.</p>
+        </div>
+        
+        <div class="page-number">Page 4 of 4</div>
+    </div>
+</body>
+</html>
